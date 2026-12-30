@@ -20,7 +20,7 @@ An electronics workbench that carries a product from first circuit to factory fi
 
 ![The AR glasses, pulled apart in the Assembly view with every part named](docs/glasses-apart.jpg)
 
-![The acoustic levitator: a bead held up by sound draws a heart, with the simulated sound around it](docs/levitator.jpg)
+![The acoustic levitator: six beads held up by sound turn in a double helix, with the simulated sound around them](docs/levitator.jpg)
 
 Click a picture to see it full size.
 
