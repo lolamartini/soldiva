@@ -1,4 +1,4 @@
-// The frame of the AR glasses: oversized soft-square sunglasses drawn around the real boards, displays, waveguides and cell.
+// The frame of the AR glasses: oversized soft-square glasses drawn around the real boards, displays, waveguides and cell.
 // Millimetres. The origin is midway between the pupils, x to the wearer's right, y forwards, z up. Every shape is a straight prism, so the 3D view, the fit check and the CAD file share it.
 const rot = Math.PI / 180, FWD = [0, 1, 0], BACK = [-1, 0, 0]; // BACK as the first axis keeps z upright on parts drawn from the front
 /** name, main colour, second colour of the pattern, metal, how much pattern, lens colour */

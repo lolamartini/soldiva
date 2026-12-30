@@ -20,6 +20,10 @@ An electronics workbench that carries a product from first circuit to factory fi
 
 ![The AR glasses, pulled apart in the Assembly view with every part named](docs/glasses-apart.jpg)
 
+![The acoustic levitator: a bead held up by sound draws a heart, with the simulated sound around it](docs/levitator.jpg)
+
+Click a picture to see it full size.
+
 ## Start
 
 You need [Python](https://www.python.org/downloads/) 3.8 or newer and a current browser. There are no packages to install and no build step.
@@ -45,6 +49,10 @@ The browser opens by itself. Close the black window to stop. Your projects are s
 
 Press Ctrl K to find any part, net or command.
 
+![The drone's flight controller in the Schematic view](docs/schematic.jpg)
+
+![The same circuit in the Board view: front copper in pink, back copper in blue, pads in gold](docs/board.jpg)
+
 ## The physics behind the figures
 
 Press *Physics* at the top, or *How this is worked out* next to a figure. The document derives every model, says what it assumes and compares it with textbook answers, published data and measurements. The comparisons run on your computer as you read. It works offline and prints to PDF.
@@ -57,7 +65,18 @@ Click the project name, then *Vesper AR glasses*. It holds two routed boards (pr
 
 1. **Headset** shows what you would see through them, down to the pixels. Drag the battery or brightness and watch weight and running time.
 2. **Projector lens and PolarTrace**, in the Optics panel, checks or improves the lens in PolarTrace and brings it back. *Save as a PolarTrace file* writes the lens with what the glasses need from it, and any PolarTrace design can be opened here.
-3. **Schematic, Board, Assembly, Bench, What if** and **Make** work as for the drone. **Assembly** opens on the finished glasses in 3D: look inside, pull them apart, follow the light, change the colour or the lens tint, and see whether everything fits. Make also writes a STEP model of the whole glasses with their frame and the pin header for the ESP32-S3.
+3. **Schematic, Board, Assembly, Bench, What if** and **Make** work as for the drone. **Assembly** opens on the finished glasses in 3D: look inside, pull them apart, follow the light, change the colour, add a lens tint (they start clear), and see whether everything fits. Make also writes a STEP model of the whole glasses with their frame and the pin header for the ESP32-S3.
+
+## Things that float: an acoustic levitator
+
+![The underside of the levitator's base board, with its processor, drivers and power](docs/levitator-board.jpg)
+
+Click the project name, then *Wisp levitator*. Two round circuit boards face each other, each with 37 small ultrasonic speakers. Where their sound meets it leaves quiet spots that can hold a foam bead in mid-air, and shifting the timing of the speakers moves the bead.
+
+1. **Levitate** simulates the sound and the beads. Pick a pattern, drag the speed until a bead falls, or click a speaker to break it. The coloured slice shows where the sound is loud. The light trails are only drawn: real beads leave none.
+2. **Schematic, Board, Assembly, Bench** and **Make** work as for the drone. Make adds a build guide, a shopping list and a file with the speaker timings for one lap of the pattern.
+
+It has never been built, and the firmware is not written: only the timing file is. It is also loud, though you cannot hear it. The model puts it at about 105 dB half a metre away, above the 100 dB limit that has been recommended for the public. The build guide says how far away to stay.
 
 ## Lens design with PolarTrace (optional)
 
@@ -85,7 +104,7 @@ claude mcp add solderbird --scope user -- python "/path/to/solderbird/mcp_server
 
 Or press Ctrl K and type *Connect an AI app* for the command with the right paths filled in, and the settings for other apps. The first request opens Solderbird if it is not running.
 
-Its 35 tools cover projects and their earlier versions, circuits, ready-made blocks, new parts from a datasheet, placement and routing, copper by hand, rule checks, bench tests, any SPICE netlist, heat, noise and voltage drop, single failures, the drone's mission, the headset, lenses and the factory package. What the AI app reads goes to whoever runs that AI.
+Its 35 tools cover projects and their earlier versions, circuits, ready-made blocks, new parts from a datasheet, placement and routing, copper by hand, rule checks, bench tests, any SPICE netlist, heat, noise and voltage drop, single failures, the drone's mission, the headset, the levitator, lenses and the factory package. What the AI app reads goes to whoever runs that AI.
 
 People who want to set PolarTrace's start command themselves can write a `mcp-servers.json` in the Solderbird folder, in the usual `mcpServers` format. Git ignores it.
 
@@ -97,11 +116,12 @@ People who want to set PolarTrace's start command themselves can write a `mcp-se
 
 ## Check these before you spend money
 
-- The five built-in boards are examples and have never been built. Have an engineer review them, and order the fewest you can.
+- The seven built-in boards are examples and have never been built. Have an engineer review them, and order the fewest you can.
 - Prices, motors, propellers, batteries, displays and lenses are typical figures for their class, not quotes or measurements.
 - The radio noise figure is an estimate, good to about 10 dB. It does not replace a test lab.
 - Look at the assembler's placement preview for turned or flipped parts before you approve an order.
 - On the AR glasses, the order of the display connector's pins is a placeholder. Match it to the display maker's drawing before you order.
+- The levitator's sound is worked out from datasheet and published figures, not measured. Its speakers are listed as not for new designs, so check that you can buy them first.
 - Match land patterns with the maker's drawing for the exact order code you buy.
 - STEP files are checked here for closed solids and correct volumes, but have not been opened in a CAD program. Parts are simple boxes at their real size and height.
 - Radio ranges assume open ground and typical hobby links. Trees and buildings shorten them a lot.

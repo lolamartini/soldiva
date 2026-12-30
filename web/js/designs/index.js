@@ -10,11 +10,13 @@ export const TEMPLATES = [
   { id: 'drone', name: 'Kestrel survey drone', about: 'A 7-inch quadcopter with a camera: flight controller, four motor controllers, frame, battery and mission.' },
   { id: 'headset', name: 'Halo headset', about: 'A mixed-reality headset: display and optics model, head tracking, and the hub board that runs it.' },
   { id: 'ar', name: 'Vesper AR glasses', about: 'See-through glasses with two boards, a battery and a projector lens designed in PolarTrace, from optics to factory files.' },
+  { id: 'levitator', name: 'Wisp levitator', about: 'Beads that float in mid-air, held by sound. Two round boards with 74 ultrasonic transducers, and a live picture of the sound that holds them.' },
   { id: 'board', name: 'Empty board', about: 'A blank board to draw your own circuit on, with two or four copper layers.' }
 ];
 export async function newProject(kind, name) {
   if (kind === 'drone') return { v: 1, kind, name: name || 'Kestrel survey drone', boards: [await prebuilt(flightController()), await prebuilt(speedController())], vehicle: structuredClone(DEFAULT_VEHICLE), mission: { mission: 'survey', wind: 5, speed: 11, faults: [] }, notes: '' };
   if (kind === 'headset') { const { haloBoard } = await import('./halo.js'), { DEFAULT_HEADSET } = await import('../sim/headset.js'); return { v: 1, kind, name: name || 'Halo headset', boards: [await prebuilt(haloBoard())], headset: structuredClone(DEFAULT_HEADSET), notes: '' }; }
   if (kind === 'ar') { const V = await import('./vesper.js'), { AR_HEADSET, fitLens } = await import('../sim/headset.js'), L = await import('../sim/lens.js'), request = await (await fetch(new URL('./vesper-projector.request.json', import.meta.url))).json(), l = L.readPolar(request); return { v: 1, kind: 'headset', name: name || 'Vesper AR glasses', boards: [await prebuilt(V.templeBoard()), await prebuilt(V.bridgeBoard())], headset: { ...structuredClone(AR_HEADSET), ...fitLens(AR_HEADSET, L.analyse(l), l.name) }, optics: { request }, notes: '' }; }
+  if (kind === 'levitator') { const W = await import('./wisp.js'), { DEFAULT_LEVITATOR } = await import('../sim/levitate.js'); return { v: 1, kind, name: name || 'Wisp levitator', boards: [await prebuilt(W.wispBase()), await prebuilt(W.wispCrown())], levitator: structuredClone(DEFAULT_LEVITATOR), notes: '' }; }
   return { v: 1, kind: 'board', name: name || 'New board', boards: [blankBoard()], notes: '' };
 }

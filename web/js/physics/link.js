@@ -7,7 +7,7 @@ export const LINKS = {
   'part.R': ['basics'], 'part.C': ['decoupling', 'basics'], 'part.L': ['power'], 'part.D': ['circuits'], 'part.DS': ['power'], 'part.DZ': ['ringing'], 'part.LED': ['basics'], 'part.NMOS': ['switching', 'circuits'], 'part.IC': ['basics'], 'schematic.power': ['power'],
   'vehicle.propulsion': ['propeller', 'motor'], 'vehicle.energy': ['battery'], 'vehicle.frame': ['frame', 'moving-air'], 'vehicle.payload': ['pictures', 'battery'], 'vehicle.range': ['range', 'moving-air'],
   'flight.mission': ['flight', 'moving-air'], 'flight.motor': ['motor'], 'flight.pictures': ['pictures'],
-  'headset.optics': ['eye', 'lens'], 'headset.motion': ['head-motion'], 'headset.light': ['head-light'], 'headset.body': ['head-body'], 'lens': ['lens'], 'faults': ['faults'], 'glasses': ['head-body', 'head-light'], 'make.flex': ['flex']
+  'headset.optics': ['eye', 'lens'], 'headset.motion': ['head-motion'], 'headset.light': ['head-light'], 'headset.body': ['head-body'], 'lens': ['lens'], 'faults': ['faults'], 'levitate.figures': ['levitation'], 'glasses': ['head-body', 'head-light'], 'make.flex': ['flex']
 };
 export async function openPhysics(id) {
   try {

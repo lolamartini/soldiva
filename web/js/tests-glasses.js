@@ -17,7 +17,7 @@ group('glasses', async () => {
 group('explain', async () => {
   const D = await import('./designs/index.js'), { explain } = await import('./eda/explain.js'), ar = await D.newProject('ar'), t = ar.boards[0], say = (b, r) => { const x = explain(b, b.comps.find(c => c.ref === r)); return `${x.role}. ${x.text.join(' ')}`; };
   for (const [r, re] of [['R1', /USB-C identity/], ['R5', /Pull-up/], ['R7', /divider.*50%.*1\.85 V from 3\.7 V/], ['R8', /divider.*50%/], ['R9', /Pull-down/], ['R11', /Series damping/], ['R3', /Sets a limit/], ['R15', /LED.*1\.3 V.*1\.3 mA/], ['R16', /Pull-down.*transistor/], ['R18', /Series protection/], ['C13', /Delay.*10 ms.*reset/], ['C12', /Decoupling/], ['C2', /Reservoir.*0\.1 V|Reservoir.*100 mV/], ['D2', /Flyback/], ['Q1', /Switch/], ['SW1', /Button/], ['U3', /Linear regulator.*1\.1 V/], ['R17', /Left out/]]) { const s = say(t, r); ok(`${r} is explained`, re.test(s), s.slice(0, 170)); }
-  const bad = []; for (const id of ['drone', 'headset', 'ar']) for (const b of (await D.newProject(id)).boards) for (const c of b.comps) { const s = say(b, c.ref); if (/undefined|NaN|null V|\?/.test(s)) bad.push(`${b.id} ${c.ref}: ${s}`); } ok('Every part of every example reads cleanly', !bad.length, bad.slice(0, 5).join(' | '));
+  const bad = []; for (const id of ['drone', 'headset', 'ar', 'levitator']) for (const b of (await D.newProject(id)).boards) for (const c of b.comps) { const s = say(b, c.ref); if (/undefined|NaN|null V|\?/.test(s)) bad.push(`${b.id} ${c.ref}: ${s}`); } ok('Every part of every example reads cleanly', !bad.length, bad.slice(0, 5).join(' | '));
 });
 group('tight', async () => {
   const D = await import('./designs/index.js'), B = await import('./eda/build.js'), P = await import('./eda/place.js');

@@ -34,6 +34,9 @@ const GEN = {
   SOT89: () => ({ pads: [P(1, -1.95, -1.5, 1.3, 0.9), P(2, -1.6, 0, 2.0, 0.9), P(2, 0.4375, 0, 3.125, 1.733), P(3, -1.95, 1.5, 1.3, 0.9)], body: { kind: 'sot', l: 2.5, w: 4.5, h: 1.5, lead: 4.0, n: 3 }, cy: [5.4, 4.8], pin1: true }),
   SOT23A: () => ({ pads: [P(1, -1.35, -0.95, 1.0, 0.6), P(2, -1.35, 0.95, 1.0, 0.6), P(3, 1.35, 0, 1.0, 0.6)], body: { kind: 'sot', l: 1.5, w: 2.9, h: 1.3, lead: 2.8, n: 3 }, cy: [4.0, 3.2], pin1: true }),
   SOIC8: () => dual(8, 1.27, 4.95, 0.6, 1.95, 3.9, 4.9, 1.75), HSOIC8: () => { const f = dual(8, 1.27, 5.4, 0.6, 1.55, 3.9, 4.9, 1.6); f.pads.push(P(9, 0, 0, 2.71, 3.4, 'rr')); return f; }, SOIC8W: () => dual(8, 1.27, 7.175, 0.65, 1.625, 5.28, 5.28, 2.1),
+  TSSOP16: () => dual(16, 0.65, 5.725, 0.4, 1.475, 4.4, 5, 1.1),
+  US10: () => ({ // Murata MA40S4S: a can 9.9 mm across and 7.1 mm high on two 0.64 mm legs 5 mm apart. The room kept is a little under the can's height on the page, so that cans can nest in a honeycomb.
+    pads: [P(1, -2.5, 0, 1.6, 1.6, 'rect', { d: [0.9, 0.9] }), P(2, 2.5, 0, 1.6, 1.6, 'round', { d: [0.9, 0.9] })], body: { kind: 'can', l: 9.9, w: 9.9, h: 7.1 }, cy: [10.1, 8.7], pin1: true }),
   TSSOP20: () => dual(20, 0.65, 5.725, 0.4, 1.475, 4.4, 6.5, 1.1),
   LQFP64: () => quad(64, 0.5, 11.35, 0.3, 1.475, 10, 1.45), LQFP32: () => quad(32, 0.8, 8.35, 0.5, 1.5, 7, 1.45),
   LGA14: () => { // ICM-42688-P, 3.0 x 2.5 mm: 1-4 left, 5-7 bottom, 8-11 right, 12-14 top

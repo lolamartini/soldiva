@@ -1,5 +1,5 @@
 // Turns the small part of TeX used in the physics document into MathML, which browsers draw themselves. No packages.
-const G = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', eta: 'η', zeta: 'ζ', chi: 'χ', theta: 'θ', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', Phi: 'Φ', Gamma: 'Γ', omega: 'ω', Omega: 'Ω', partial: '∂', nabla: '∇', infty: '∞', ell: 'ℓ' };
+const G = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', eta: 'η', zeta: 'ζ', chi: 'χ', theta: 'θ', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', varphi: 'φ', Phi: 'Φ', Gamma: 'Γ', omega: 'ω', Omega: 'Ω', partial: '∂', nabla: '∇', infty: '∞', ell: 'ℓ' };
 const O = { cdot: '·', times: '×', approx: '≈', le: '≤', ge: '≥', ne: '≠', pm: '±', propto: '∝', to: '→', ll: '≪', gg: '≫', int: '∫', sum: '∑', quad: '\u2003', prime: '′', parallel: '∥', circ: '°' };
 const F = new Set(['ln', 'log', 'cos', 'sin', 'tan', 'atan', 'exp', 'cosh', 'sinh', 'tanh', 'coth', 'min', 'max', 'sinc']);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

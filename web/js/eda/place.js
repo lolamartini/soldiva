@@ -1,12 +1,12 @@
 // Placement helper: seats unplaced parts next to the pads they serve, legal and overlap-free, then improves by local search.
-import { boardPads, courtyard, part, placedPads, footprint } from '../core/model.js';
+import { boardPads, courtyard, part, placedPads, footprint } from '../core/model.js'; import { inPoly } from './geom.js';
 /** Connectors that open sideways sit on the board edge: footprint, and distance from its origin to the edge. */
 const EDGE = [[/^USBC/, 3.65], [/JST|^SH\d/, 2.6], [/^FPC/, 3.4]];
 /** Keep-outs a part imposes on the far side of the board: its plated legs and holes. */
 const farSide = c => { const p = part(c.part); if (!footprint(p.fp).pads.some(q => q.d)) return []; return placedPads(c, p).filter(q => q.d).map(q => { const s = q.a % 180 === 90; return { x: q.x, y: q.y, w: (s ? q.h : q.w) + 0.3, h: (s ? q.w : q.h) + 0.3, c }; }); };
 const planeNet = (b, n) => Object.values(b.planes || {}).includes(n);
 function overlaps(a, list, gap) { for (const o of list) if (Math.abs(a.x - o.x) * 2 < a.w + o.w + gap * 2 && Math.abs(a.y - o.y) * 2 < a.h + o.h + gap * 2) return true; return false; }
-function inside(b, a) { const m = 0.35; return Math.abs(a.x) + a.w / 2 <= b.w / 2 - m && Math.abs(a.y) + a.h / 2 <= b.h / 2 - m; }
+function inside(b, a) { const m = 0.35; if (b.poly) for (const sx of [-1, 1]) for (const sy of [-1, 1]) if (!inPoly(a.x + sx * (a.w / 2 + m), a.y + sy * (a.h / 2 + m), b.poly)) return false; return Math.abs(a.x) + a.w / 2 <= b.w / 2 - m && Math.abs(a.y) + a.h / 2 <= b.h / 2 - m; }
 export function autoplace(b, { gap = b.placeGap ?? 0.12, all = false, onStep } = {}) {
   const todo = b.comps.filter(c => c.x == null || (all && !c.lock)); for (const c of todo) { c.x = null; }
   const rects = { F: [], B: [] }; const put = c => { const r = courtyard(c); r.c = c; rects[c.side || 'F'].push(r); rects[c.side === 'B' ? 'F' : 'B'].push(...farSide(c)); };
