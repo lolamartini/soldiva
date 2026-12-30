@@ -2,7 +2,7 @@
 const r = String.raw;
 export default {
 lens: r`
-Solderbird reads a finished lens and works out what it does. For designing one, use PolarTrace, which does far more.
+Soldiva reads a finished lens and works out what it does. For designing one, use PolarTrace, which does far more.
 
 ### Bending at a surface
 
@@ -225,7 +225,7 @@ Apart from hover power, which follows from the propeller comparison, these range
 - **Published:** a table, formula or standard by someone else.
 - **Measured:** real hardware on a test stand. These are the most valuable, and there are only a few: 28 propellers and a wind tunnel test from Illinois, one motor and one battery cell.
 
-Nothing designed in Solderbird has been built and measured yet.`,
+Nothing designed in Soldiva has been built and measured yet.`,
 
 sources: ''
 };

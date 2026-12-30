@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Solderbird control sweep</title><body><iframe id="f" style="width:1300px;height:800px"></iframe><pre id="o"></pre><script>
+<!DOCTYPE html><meta charset="utf-8"><title>Soldiva control sweep</title><body><iframe id="f" style="width:1300px;height:800px"></iframe><pre id="o"></pre><script>
 <!-- Presses every button and moves every control in every view, and lists errors. sweep.html?p=drone|headset|ar|levitator|board, optional v=bench,make -->
 const q = new URLSearchParams(location.search), kind = q.get('p') || 'drone', f = document.getElementById('f'), log = [], W = t => new Promise(r => setTimeout(r, t)); window.__log = log; window.__n = 0; const NAMES = { vehicle: 'Aircraft', headset: 'Headset', levitate: 'Levitate', schematic: 'Schematic', board: 'Board', assembly: 'Assembly', bench: 'Bench', flight: 'Flight', faults: 'What if', make: 'Make' };
 f.src = '/?new=' + kind + '&m=' + Math.random();

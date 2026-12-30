@@ -35,7 +35,7 @@ export function writeStep(root, date = new Date().toISOString().slice(0, 19)) {
     const out = { pd, rep, base }; done.set(n, out); return out;
   }
   product(root); if (styled.length) add(`MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',${list(styled)},${ctx})`);
-  return `ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Solderbird assembly'),'2;1');\nFILE_NAME(${str(root.name)},'${date}',(''),(''),'Solderbird','Solderbird','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\nENDSEC;\nDATA;\n${L.map((s, i) => `#${i + 1}=${s};`).join('\n')}\nENDSEC;\nEND-ISO-10303-21;\n`;
+  return `ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Soldiva assembly'),'2;1');\nFILE_NAME(${str(root.name)},'${date}',(''),(''),'Soldiva','Soldiva','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\nENDSEC;\nDATA;\n${L.map((s, i) => `#${i + 1}=${s};`).join('\n')}\nENDSEC;\nEND-ISO-10303-21;\n`;
 }
 const partNode = p => { const f = footprint(p.fp), B = f.body, k = B.kind, H = Math.max(0.05, B.h || 0.05); if (k === 'can') return { name: p.mpn || p.id, solids: [{ c: [0, 0], r: B.l / 2, z0: 0, z1: H, hue: 'metal' }] }; return { name: p.mpn || p.id, solids: [{ ...rect(B.l, B.w, 0, -(['block', 'jst', 'fpc', 'module'].includes(k) ? B.oy || 0 : 0)), z0: 0, z1: H, hue: k === 'cap' ? 'cap' : k === 'res' ? 'res' : ['usb', 'xtal', 'button', 'shunt'].includes(k) ? 'metal' : ['jst', 'fpc'].includes(k) ? 'plastic' : 'chip' }] }; };
 /** Board with its parts. The underside of the board is z = 0 and the board centre is the origin. */

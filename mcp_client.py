@@ -1,12 +1,12 @@
-"""Lets Solderbird use other programs that speak MCP, such as PolarTrace.
+"""Lets Soldiva use other programs that speak MCP, such as PolarTrace.
 
-PolarTrace is linked by its folder. Solderbird looks, in this order, at:
+PolarTrace is linked by its folder. Soldiva looks, in this order, at:
   1. mcp-servers.json next to this file, for people who want to set the whole command themselves
   2. the folder linked in the app or by an AI app, kept in links.json in the data folder
-  3. a folder called polartrace next to the Solderbird folder
+  3. a folder called polartrace next to the Soldiva folder
   4. the polartrace-studio package installed in this Python
 Without any of them everything else works. A linked folder must hold PolarTrace: the browser can never
-give a command. A program starts the first time it is needed and stops with Solderbird.
+give a command. A program starts the first time it is needed and stops with Soldiva.
 """
 import importlib.util, json, os, queue, shutil, subprocess, sys, threading
 from pathlib import Path
@@ -23,7 +23,7 @@ class Session:
                                   cwd=str(folder), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.q, self.n = queue.Queue(), 0
         threading.Thread(target=self.read, daemon=True).start()
-        self.ask("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "solderbird", "version": "1"}}, 30)
+        self.ask("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "soldiva", "version": "1"}}, 30)
         self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     def read(self):

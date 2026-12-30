@@ -1,9 +1,9 @@
-"""Solderbird as an MCP server, so an AI app can design in it.
+"""Soldiva as an MCP server, so an AI app can design in it.
 
   python mcp_server.py [--port 7325] [--data FOLDER]
 
-Speaks JSON-RPC over stdin and stdout, one message per line. The work happens in the open Solderbird
-window, where every change shows at once and can be undone. If Solderbird is not running, the first
+Speaks JSON-RPC over stdin and stdout, one message per line. The work happens in the open Soldiva
+window, where every change shows at once and can be undone. If Soldiva is not running, the first
 call starts it. The tools are described in web/agent-tools.json and carried out by web/js/agent.js.
 """
 import argparse, json, subprocess, sys, time, urllib.error, urllib.request, webbrowser
@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 SLOW = {"place_and_route": 580, "run_bench": 400, "optics_polartrace": 590, "export_package": 300, "fly_mission": 300, "simulate": 300, "check_physics": 300}
-HELP = ("Solderbird is an electronics workbench: schematic, board, simulation, a drone, VR and AR headsets, and factory files. "
+HELP = ("Soldiva is an electronics workbench: schematic, board, simulation, a drone, VR and AR headsets, and factory files. "
         "Start with overview. Units are millimetres, volts, amps and watts unless a name says otherwise. A connection is a net name on a pin. "
         "After changing a circuit, call place_and_route and then check_design. Every change shows in the user's window and undo reverts it. "
         "Projects are saved automatically, so use copy_project before large experiments on the user's own work.")
@@ -48,11 +48,11 @@ class Link:
                     webbrowser.open(self.url.replace("127.0.0.1", "localhost") + "/")
                     opened = True
             except urllib.error.HTTPError:
-                raise RuntimeError("The running Solderbird is an older version. Close its black window and start it again.")
+                raise RuntimeError("The running Soldiva is an older version. Close its black window and start it again.")
             except OSError:
                 pass
             time.sleep(0.5)
-        raise RuntimeError("Solderbird did not open a window. Start it with Start Solderbird.bat and try again.")
+        raise RuntimeError("Soldiva did not open a window. Start it with Start Soldiva.bat and try again.")
 
     def call(self, tool, args):
         wait = SLOW.get(tool, 120)
@@ -77,7 +77,7 @@ def handle(link, m):
     if method == "initialize":
         v = p.get("protocolVersion")
         return {"protocolVersion": v if v in VERSIONS else VERSIONS[0], "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "solderbird", "title": "Solderbird", "version": "1.0.0"}, "instructions": HELP}
+                "serverInfo": {"name": "soldiva", "title": "Soldiva", "version": "1.0.0"}, "instructions": HELP}
     if method == "ping":
         return {}
     if method == "tools/list":

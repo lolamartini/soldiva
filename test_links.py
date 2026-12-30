@@ -1,4 +1,4 @@
-"""Checks how Solderbird finds PolarTrace. Run: python -m unittest test_links"""
+"""Checks how Soldiva finds PolarTrace. Run: python -m unittest test_links"""
 import os, tempfile, unittest
 from pathlib import Path
 from unittest import mock
@@ -21,7 +21,7 @@ class Links(unittest.TestCase):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         self.top = Path(t.name).resolve()
-        self.app = self.top / "solderbird"
+        self.app = self.top / "soldiva"
         self.app.mkdir()
         for p in (mock.patch("importlib.util.find_spec", return_value=None), mock.patch("shutil.which", return_value=None), mock.patch.dict(os.environ)):
             p.start()
@@ -35,7 +35,7 @@ class Links(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not linked"):
             self.s.call("polartrace", "evaluate", {})
 
-    def test_found_next_to_solderbird(self):
+    def test_found_next_to_soldiva(self):
         fake(self.top / "polartrace")
         self.assertEqual((self.s.status()["state"], self.s.status()["how"]), ("ready", "beside"))
         self.assertEqual(self.s.names(), ["polartrace"])

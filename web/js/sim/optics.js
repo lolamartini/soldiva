@@ -10,8 +10,8 @@ export function fit({ L, A }, label) { commit(label || `Fitted ${L.name} to the 
 /* ---------- PolarTrace itself ---------- */
 export async function hasPolar() { if (!S.server) return false; try { const r = await fetch('/api/mcp'); return r.ok && (await r.json()).includes('polartrace'); } catch { return false; } }
 /** Where PolarTrace is and whether it can run: { state: ready | build | missing | none, how, folder, message, command }. */
-export async function polarStatus() { const r = await fetch('/api/links').catch(() => null); if (!r?.ok) throw new Error(S.server ? 'Close the black Solderbird window and start it again. The one running is older.' : 'PolarTrace needs the Solderbird server.'); return r.json(); }
-/** Link PolarTrace by its folder. '' unlinks it, null goes back to looking for it next to Solderbird. */
+export async function polarStatus() { const r = await fetch('/api/links').catch(() => null); if (!r?.ok) throw new Error(S.server ? 'Close the black Soldiva window and start it again. The one running is older.' : 'PolarTrace needs the Soldiva server.'); return r.json(); }
+/** Link PolarTrace by its folder. '' unlinks it, null goes back to looking for it next to Soldiva. */
 export async function linkPolar(folder) { const r = await fetch('/api/link', { method: 'POST', headers: { 'X-Fiducial': '1' }, body: JSON.stringify({ folder }) }), o = await r.json().catch(() => ({})); if (!r.ok) throw new Error(o.error || 'It could not be linked.'); return o; }
 async function call(tool, args) { const r = await fetch('/api/mcp', { method: 'POST', headers: { 'X-Fiducial': '1' }, body: JSON.stringify({ server: 'polartrace', tool, args }) }), o = await r.json().catch(() => ({})); if (!r.ok) throw new Error(o.error || 'PolarTrace did not answer.'); if (!o.ok) throw new Error(`PolarTrace: ${o.text.slice(0, 400)}`); return o.data ?? o.text; }
 const NAME = 'fiducial';

@@ -1,4 +1,4 @@
-"""Solderbird local server: serves the app and stores projects as plain files.
+"""Soldiva local server: serves the app and stores projects as plain files.
 
 Listens on 127.0.0.1 only. Standard library only, nothing to install.
   python server.py [--port 7325] [--data FOLDER] [--open]
@@ -47,7 +47,7 @@ def thin(folder):
 
 
 class Relay:
-    """Hands tool calls from mcp_server.py to the open Solderbird window, and the answers back."""
+    """Hands tool calls from mcp_server.py to the open Soldiva window, and the answers back."""
 
     def __init__(self):
         self.cv = threading.Condition()
@@ -94,8 +94,8 @@ class Relay:
             if r is None:
                 if job in self.queue:
                     self.queue.remove(job)
-                    return {"error": "The Solderbird window did not respond. Click on it once and try again."}
-                return {"error": "Solderbird is still working on that after %d seconds. Look at its window for progress." % wait}
+                    return {"error": "The Soldiva window did not respond. Click on it once and try again."}
+                return {"error": "Soldiva is still working on that after %d seconds. Look at its window for progress." % wait}
             return r
 
 
@@ -103,7 +103,7 @@ RELAY = Relay()
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Solderbird"
+    server_version = "Soldiva"
     protocol_version = "HTTP/1.1"
     data = None
     servers = None
@@ -271,9 +271,11 @@ class Server(ThreadingHTTPServer):
 
 
 def home_data():
-    """Where projects are kept. Copies from before the name changed keep their FiducialData folder."""
-    old = Path.home() / "FiducialData"
-    return old if old.is_dir() else Path.home() / "SolderbirdData"
+    """Where projects are kept. Copies from before the name changed keep the folder they have."""
+    for old in ("FiducialData", "SolderbirdData"):
+        if (Path.home() / old).is_dir():
+            return Path.home() / old
+    return Path.home() / "SoldivaData"
 
 
 def main():
@@ -289,12 +291,12 @@ def main():
     try:
         srv = Server(("127.0.0.1", a.port), Handler)
     except OSError:
-        print("Port %d is busy. If Solderbird is already running, open %s" % (a.port, url))
+        print("Port %d is busy. If Soldiva is already running, open %s" % (a.port, url))
         if a.open:
             webbrowser.open(url)
         sys.exit(1)
     srv.daemon_threads = True
-    print("Solderbird is running at %s\nProjects are kept in %s\nClose this window to stop it." % (url, Handler.data), flush=True)
+    print("Soldiva is running at %s\nProjects are kept in %s\nClose this window to stop it." % (url, Handler.data), flush=True)
     if a.open:
         webbrowser.open(url)
     try:

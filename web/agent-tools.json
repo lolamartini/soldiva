@@ -938,7 +938,7 @@
  },
  {
   "name": "link_polartrace",
-  "description": "PolarTrace is separate lens design software that Solderbird can use. Everything else works without it. With no arguments this says whether it is ready and what is missing. With folder it links the cloned PolarTrace repository on this computer. An empty folder unlinks it.",
+  "description": "PolarTrace is separate lens design software that Soldiva can use. Everything else works without it. With no arguments this says whether it is ready and what is missing. With folder it links the cloned PolarTrace repository on this computer. An empty folder unlinks it.",
   "inputSchema": {
    "type": "object",
    "properties": {

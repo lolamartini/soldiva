@@ -1,9 +1,11 @@
-# Solderbird
+<p align="center"><img src="web/soldiva.svg" alt="" width="120"></p>
+
+# Soldiva
 
 An electronics workbench that carries a product from first circuit to factory files, and shows what every change does to the finished thing. It runs on your own computer, in the browser, and sends nothing anywhere unless you connect an AI app.
 
 > [!CAUTION]
-> **Solderbird is an early experiment. No hardware designed with it has been built and tested yet.**
+> **Soldiva is an early experiment. No hardware designed with it has been built and tested yet.**
 >
 > Its simulations can be wrong, and passing every check does not make a design safe. Treat anything you make with it as an unproven prototype that could overheat, catch fire, crash or hurt someone. Build and test it with extreme caution.
 >
@@ -14,7 +16,7 @@ An electronics workbench that carries a product from first circuit to factory fi
 > - **Headsets and glasses:** do not wear one until its battery, heat and light output have been measured and found safe.
 > - **Never** use a design from here for mains voltage, medical equipment or anything else where a fault could injure someone.
 >
-> You build at your own risk. Solderbird comes without any warranty.
+> You build at your own risk. Soldiva comes without any warranty.
 
 ![The survey drone, partly taken apart in the Aircraft view](docs/drone.jpg)
 
@@ -29,13 +31,13 @@ Click a picture to see it full size.
 You need [Python](https://www.python.org/downloads/) 3.8 or newer and a current browser. There are no packages to install and no build step.
 
 ```sh
-git clone https://github.com/lolamartini/solderbird
+git clone https://github.com/lolamartini/soldiva
 ```
 
-- **Windows:** double-click `Start Solderbird.bat`.
+- **Windows:** double-click `Start Soldiva.bat`.
 - **macOS and Linux:** run `sh start.sh`. It has only been tested on Windows so far.
 
-The browser opens by itself. Close the black window to stop. Your projects are saved as you work in the folder `SolderbirdData` in your home folder, with earlier versions kept.
+The browser opens by itself. Close the black window to stop. Your projects are saved as you work in the folder `SoldivaData` in your home folder (`SolderbirdData` if you used it under its earlier name, Solderbird), with earlier versions kept.
 
 ## Ten minutes with the drone
 
@@ -80,9 +82,9 @@ Click the project name, then *Vesper AR glasses*. It holds two routed boards (pr
 
 ## Lens design with PolarTrace (optional)
 
-[PolarTrace](https://github.com/lolamartini/polartrace) is separate software for lens design. Solderbird can hand it a lens, let it measure or improve it, and take it back. **Everything else works without it**: Solderbird traces lenses itself and opens PolarTrace and ZMX files on its own.
+[PolarTrace](https://github.com/lolamartini/polartrace) is separate software for lens design. Soldiva can hand it a lens, let it measure or improve it, and take it back. **Everything else works without it**: Soldiva traces lenses itself and opens PolarTrace and ZMX files on its own.
 
-1. Clone it next to the Solderbird folder, and build its engine once. That needs [Rust](https://rustup.rs).
+1. Clone it next to the Soldiva folder, and build its engine once. That needs [Rust](https://rustup.rs).
 
    ```sh
    git clone https://github.com/lolamartini/polartrace
@@ -96,17 +98,17 @@ An AI agent can do the same with the `link_polartrace` tool.
 
 ## Working with an AI app
 
-Solderbird speaks MCP, so Claude or another AI app can read and change the project you have open. Every change shows at once and changes to the design can be undone. For Claude Code, run this with your own path:
+Soldiva speaks MCP, so Claude or another AI app can read and change the project you have open. Every change shows at once and changes to the design can be undone. For Claude Code, run this with your own path:
 
 ```sh
-claude mcp add solderbird --scope user -- python "/path/to/solderbird/mcp_server.py"
+claude mcp add soldiva --scope user -- python "/path/to/soldiva/mcp_server.py"
 ```
 
-Or press Ctrl K and type *Connect an AI app* for the command with the right paths filled in, and the settings for other apps. The first request opens Solderbird if it is not running.
+Or press Ctrl K and type *Connect an AI app* for the command with the right paths filled in, and the settings for other apps. The first request opens Soldiva if it is not running.
 
 Its 35 tools cover projects and their earlier versions, circuits, ready-made blocks, new parts from a datasheet, placement and routing, copper by hand, rule checks, bench tests, any SPICE netlist, heat, noise and voltage drop, single failures, the drone's mission, the headset, the levitator, lenses and the factory package. What the AI app reads goes to whoever runs that AI.
 
-People who want to set PolarTrace's start command themselves can write a `mcp-servers.json` in the Solderbird folder, in the usual `mcpServers` format. Git ignores it.
+People who want to set PolarTrace's start command themselves can write a `mcp-servers.json` in the Soldiva folder, in the usual `mcpServers` format. Git ignores it.
 
 ## Bringing in your own work
 
@@ -135,7 +137,7 @@ People who want to set PolarTrace's start command themselves can write a `mcp-se
 
 ## Licence
 
-Solderbird is licensed under either of
+Soldiva is licensed under either of
 
 - the Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE)), or
 - the MIT license ([LICENSE-MIT](LICENSE-MIT)),
