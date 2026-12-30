@@ -50,6 +50,10 @@ $$ \sqrt{\left( \frac{m v^2}{r} \right)^2 + (D v)^2} = F_{side} $$
 
 For scale: {{levicursor|a published machine}} with two plates 80 mm apart moved its bead at up to 0.8 m/s.
 
+### Turning it down
+
+The push grows with the square of the voltage, so the grip fades faster than the sound does. With six beads in a helix the weakest is held at 11.6 times its weight at 12 V, 2.0 times at 5 V and about once at 3.5 V, where even beads at rest fall. Moving beads fall sooner, because the sound must also carry them round and against the drag: at 10 cm/s five of six fall at 5 V. The real driver chips need at least 4.5 V, so the lowest part of the slider only shows the physics.
+
 ### Against measurements
 
 The measured array has 64 transducers of the same type, facing up, and holds a foam bead 2.7 mm across. The bead’s wobble shows how stiff the trap is. The model was set by the lifting voltage alone, so the stiffness is a fair test. Its three values are among the comparisons below.
