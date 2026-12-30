@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 SLOW = {"place_and_route": 580, "run_bench": 400, "optics_polartrace": 590, "export_package": 300, "fly_mission": 300, "simulate": 300, "check_physics": 300}
 HELP = ("Soldiva is an electronics workbench: schematic, board, simulation, a drone, VR and AR headsets, and factory files. "
-        "Start with overview. Units are millimetres, volts, amps and watts unless a name says otherwise. A connection is a net name on a pin. "
+        "Start with overview. Units are millimeters, volts, amps, and watts unless a name says otherwise. A connection is a net name on a pin. "
         "After changing a circuit, call place_and_route and then check_design. Every change shows in the user's window and undo reverts it. "
         "Projects are saved automatically, so use copy_project before large experiments on the user's own work.")
 

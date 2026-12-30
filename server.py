@@ -20,7 +20,7 @@ KEEP_VERSIONS = 100  # every save; older ones thin out to one an hour, then one 
 
 def safe(name):
     if not name or not SAFE.match(name) or ".." in name or name.endswith((".", " ")):
-        raise ValueError("Names can use letters, numbers, spaces, dots, dashes and underscores.")
+        raise ValueError("Names can use letters, numbers, spaces, dots, dashes, and underscores.")
     return name
 
 

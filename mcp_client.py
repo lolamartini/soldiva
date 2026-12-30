@@ -114,7 +114,7 @@ class Servers:
         return "none", "", None
 
     def status(self):
-        """What the app and AI apps show. state: ready, build (engine not built), missing or none."""
+        """What the app and AI apps show. state: ready, build (engine not built), missing, or none."""
         if "polartrace" in self.listed():
             return {"state": "ready", "how": "file", "folder": "", "message": "PolarTrace is set up in mcp-servers.json."}
         how, folder, pkg = self.find()
