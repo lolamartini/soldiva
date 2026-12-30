@@ -1,0 +1,125 @@
+# Solderbird
+
+An electronics workbench that carries a product from first circuit to factory files, and shows what every change does to the finished thing. It runs on your own computer, in the browser, and sends nothing anywhere unless you connect an AI app.
+
+> [!CAUTION]
+> **Solderbird is an early experiment. No hardware designed with it has been built and tested yet.**
+>
+> Its simulations can be wrong, and passing every check does not make a design safe. Treat anything you make with it as an unproven prototype that could overheat, catch fire, crash or hurt someone. Build and test it with extreme caution.
+>
+> - **Get it reviewed.** Have a qualified electronics engineer check the design before you order it. Build one before you build more.
+> - **First power-up:** use a current-limited bench supply, not a battery. Stay with it, and cut the power if anything gets hot, smells or draws more current than expected.
+> - **Lithium batteries can catch fire.** Use protected cells and the right charger, and never leave one charging alone.
+> - **Drones:** take the propellers off for all bench work. Make first flights low and far from people, and follow your local rules.
+> - **Headsets and glasses:** do not wear one until its battery, heat and light output have been measured and found safe.
+> - **Never** use a design from here for mains voltage, medical equipment or anything else where a fault could injure someone.
+>
+> You build at your own risk. Solderbird comes without any warranty.
+
+![The survey drone, partly taken apart in the Aircraft view](docs/drone.jpg)
+
+![The AR glasses, pulled apart in the Assembly view with every part named](docs/glasses-apart.jpg)
+
+## Start
+
+You need [Python](https://www.python.org/downloads/) 3.8 or newer and a current browser. There are no packages to install and no build step.
+
+```sh
+git clone https://github.com/lolamartini/solderbird
+```
+
+- **Windows:** double-click `Start Solderbird.bat`.
+- **macOS and Linux:** run `sh start.sh`. It has only been tested on Windows so far.
+
+The browser opens by itself. Close the black window to stop. Your projects are saved as you work in the folder `SolderbirdData` in your home folder, with earlier versions kept.
+
+## Ten minutes with the drone
+
+1. **Aircraft.** Drag the propeller size or battery. Hover time, weight, thrust and cost move along the bottom, and each change says what it did. *Size it from a mission* searches thousands of builds for you. *Range* weighs the battery against the radio links, and *Frame* says whether any two parts share the same space.
+2. **Schematic.** Drag from pin to pin to connect. *Add a part* also holds ready-made circuits, and *Make a part* turns a pasted datasheet pin table into a symbol and a land pattern. *Print* lays the drawing out on A4 sheets. Select one part and *What it does here* explains its job in your circuit, with the numbers worked out.
+3. **Board.** Press *Route the board*. Then switch from Copper to Heat, Current, Return or Noise to see what the copper is doing.
+4. **Bench.** Real circuits taken from the board: battery plug-in, converter stability, supply impedance, fast signals. Turn the values, or simulate 100 builds with real tolerances.
+5. **Flight.** Press Fly. The boards heat up, the battery sags and the camera sees the ground through your lens. *Pictures* shows whether the survey photos overlap and stay sharp, and can set the flight up for your camera.
+6. **What if.** Every part is broken in turn, to show which single failures would bring the aircraft down. Any of them can be flown.
+7. **Make.** Gerbers, drills, parts list, placement list, KiCad board, netlist, STEP models for mechanical CAD (each board, the whole aircraft, the whole headset), frame plates, wiring and a pin header for the firmware, as one package. *Firmware pin map* also writes a board file for the open-source Betaflight flight firmware and an entry for the AM32 motor firmware (not compiled or flown here). *Build it* is an illustrated guide from bare plates to first flight, with a shopping list. *Panel* puts several boards on one sheet with snap-off tabs, and *Solder by hand* walks you through a board part by part.
+
+Press Ctrl K to find any part, net or command.
+
+## The physics behind the figures
+
+Press *Physics* at the top, or *How this is worked out* next to a figure. The document derives every model, says what it assumes and compares it with textbook answers, published data and measurements. The comparisons run on your computer as you read. It works offline and prints to PDF.
+
+## A pair of AR glasses, from optics to factory
+
+![The finished AR glasses in the Assembly view](docs/glasses.jpg)
+
+Click the project name, then *Vesper AR glasses*. It holds two routed boards (processor, Bluetooth, charging and power in the temple; head motion, room light and both displays in the bridge), a five-element projector lens designed in PolarTrace, and the finished glasses around them. In Make, *Flex cable* draws the cable between the boards with its factory files, and *Build it* is the build guide. The bridge board is marked *do not order yet* until you have the display maker's drawing.
+
+1. **Headset** shows what you would see through them, down to the pixels. Drag the battery or brightness and watch weight and running time.
+2. **Projector lens and PolarTrace**, in the Optics panel, checks or improves the lens in PolarTrace and brings it back. *Save as a PolarTrace file* writes the lens with what the glasses need from it, and any PolarTrace design can be opened here.
+3. **Schematic, Board, Assembly, Bench, What if** and **Make** work as for the drone. **Assembly** opens on the finished glasses in 3D: look inside, pull them apart, follow the light, change the colour or the lens tint, and see whether everything fits. Make also writes a STEP model of the whole glasses with their frame and the pin header for the ESP32-S3.
+
+## Lens design with PolarTrace (optional)
+
+[PolarTrace](https://github.com/lolamartini/polartrace) is separate software for lens design. Solderbird can hand it a lens, let it measure or improve it, and take it back. **Everything else works without it**: Solderbird traces lenses itself and opens PolarTrace and ZMX files on its own.
+
+1. Clone it next to the Solderbird folder, and build its engine once. That needs [Rust](https://rustup.rs).
+
+   ```sh
+   git clone https://github.com/lolamartini/polartrace
+   cd polartrace
+   cargo build --release
+   ```
+
+2. That is all if the two folders sit side by side. If PolarTrace is somewhere else, press Ctrl K, type *Link PolarTrace* and paste its folder. The panel also says what is missing.
+
+An AI agent can do the same with the `link_polartrace` tool.
+
+## Working with an AI app
+
+Solderbird speaks MCP, so Claude or another AI app can read and change the project you have open. Every change shows at once and changes to the design can be undone. For Claude Code, run this with your own path:
+
+```sh
+claude mcp add solderbird --scope user -- python "/path/to/solderbird/mcp_server.py"
+```
+
+Or press Ctrl K and type *Connect an AI app* for the command with the right paths filled in, and the settings for other apps. The first request opens Solderbird if it is not running.
+
+Its 35 tools cover projects and their earlier versions, circuits, ready-made blocks, new parts from a datasheet, placement and routing, copper by hand, rule checks, bench tests, any SPICE netlist, heat, noise and voltage drop, single failures, the drone's mission, the headset, lenses and the factory package. What the AI app reads goes to whoever runs that AI.
+
+People who want to set PolarTrace's start command themselves can write a `mcp-servers.json` in the Solderbird folder, in the usual `mcpServers` format. Git ignores it.
+
+## Bringing in your own work
+
+- **KiCad boards** (`.kicad_pcb`): drop the file on the window. Two or four copper layers.
+- **KiCad land patterns** (`.kicad_mod`): in *Make a part*.
+- **Lenses** (PolarTrace designs, sequential `.zmx`, or a table of surfaces): on the drone's camera or the headset's optics.
+
+## Check these before you spend money
+
+- The five built-in boards are examples and have never been built. Have an engineer review them, and order the fewest you can.
+- Prices, motors, propellers, batteries, displays and lenses are typical figures for their class, not quotes or measurements.
+- The radio noise figure is an estimate, good to about 10 dB. It does not replace a test lab.
+- Look at the assembler's placement preview for turned or flipped parts before you approve an order.
+- On the AR glasses, the order of the display connector's pins is a placeholder. Match it to the display maker's drawing before you order.
+- Match land patterns with the maker's drawing for the exact order code you buy.
+- STEP files are checked here for closed solids and correct volumes, but have not been opened in a CAD program. Parts are simple boxes at their real size and height.
+- Radio ranges assume open ground and typical hobby links. Trees and buildings shorten them a lot.
+- KiCad files follow the published format and survive a round trip here, but have not been opened in KiCad itself.
+
+## Self-check
+
+`tests.html` compares the simulators and exporters with known answers, published data and each other, and names the source of each published value. Start the server and open <http://localhost:7325/tests.html>.
+
+`python -m unittest test_links` checks how PolarTrace is found. For work on the code, start with [CLAUDE.md](CLAUDE.md).
+
+## Licence
+
+Solderbird is licensed under either of
+
+- the Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE)), or
+- the MIT license ([LICENSE-MIT](LICENSE-MIT)),
+
+at your option. Both allow commercial and research use, modification and redistribution, and both come without warranty.
+
+Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in this work, as defined in the Apache-2.0 license, is dual licensed as above, without any additional terms or conditions.

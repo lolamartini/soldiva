@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Data used while testing
+.testdata/
+
+# Set on each computer, never shared
+mcp-servers.json
+CLAUDE.local.md
+.claude/settings.local.json
