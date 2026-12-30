@@ -18,9 +18,9 @@ An electronics workbench that carries a product from first circuit to factory fi
 
 ![The survey drone, partly taken apart in the Aircraft view](docs/drone.jpg)
 
-![The AR glasses, pulled apart in the Assembly view with every part named](docs/glasses-apart.jpg)
-
 ![The acoustic levitator: six beads held up by sound turn in a double helix, with the simulated sound around them](docs/levitator.jpg)
+
+![The AR glasses, pulled apart in the Assembly view with every part named](docs/glasses-apart.jpg)
 
 Click a picture to see it full size.
 
@@ -57,16 +57,6 @@ Press Ctrl K to find any part, net or command.
 
 Press *Physics* at the top, or *How this is worked out* next to a figure. The document derives every model, says what it assumes and compares it with textbook answers, published data and measurements. The comparisons run on your computer as you read. It works offline and prints to PDF.
 
-## A pair of AR glasses, from optics to factory
-
-![The finished AR glasses in the Assembly view](docs/glasses.jpg)
-
-Click the project name, then *Vesper AR glasses*. It holds two routed boards (processor, Bluetooth, charging and power in the temple; head motion, room light and both displays in the bridge), a five-element projector lens designed in PolarTrace, and the finished glasses around them. In Make, *Flex cable* draws the cable between the boards with its factory files, and *Build it* is the build guide. The bridge board is marked *do not order yet* until you have the display maker's drawing.
-
-1. **Headset** shows what you would see through them, down to the pixels. Drag the battery or brightness and watch weight and running time.
-2. **Projector lens and PolarTrace**, in the Optics panel, checks or improves the lens in PolarTrace and brings it back. *Save as a PolarTrace file* writes the lens with what the glasses need from it, and any PolarTrace design can be opened here.
-3. **Schematic, Board, Assembly, Bench, What if** and **Make** work as for the drone. **Assembly** opens on the finished glasses in 3D: look inside, pull them apart, follow the light, change the colour, add a lens tint (they start clear), and see whether everything fits. Make also writes a STEP model of the whole glasses with their frame and the pin header for the ESP32-S3.
-
 ## Things that float: an acoustic levitator
 
 ![The underside of the levitator's base board, with its processor, drivers and power](docs/levitator-board.jpg)
@@ -77,6 +67,16 @@ Click the project name, then *Wisp levitator*. Two round circuit boards face eac
 2. **Schematic, Board, Assembly, Bench** and **Make** work as for the drone. Make adds a build guide, a shopping list and a file with the speaker timings for one lap of the pattern.
 
 It has never been built, and the firmware is not written: only the timing file is. It is also loud, though you cannot hear it. The model puts it at about 105 dB half a metre away, above the 100 dB limit that has been recommended for the public. The build guide says how far away to stay.
+
+## A pair of AR glasses, from optics to factory
+
+![The finished AR glasses in the Assembly view](docs/glasses.jpg)
+
+Click the project name, then *Vesper AR glasses*. It holds two routed boards (processor, Bluetooth, charging and power in the temple; head motion, room light and both displays in the bridge), a five-element projector lens designed in PolarTrace, and the finished glasses around them. In Make, *Flex cable* draws the cable between the boards with its factory files, and *Build it* is the build guide. The bridge board is marked *do not order yet* until you have the display maker's drawing.
+
+1. **Headset** shows what you would see through them, down to the pixels. Drag the battery or brightness and watch weight and running time.
+2. **Projector lens and PolarTrace**, in the Optics panel, checks or improves the lens in PolarTrace and brings it back. *Save as a PolarTrace file* writes the lens with what the glasses need from it, and any PolarTrace design can be opened here.
+3. **Schematic, Board, Assembly, Bench, What if** and **Make** work as for the drone. **Assembly** opens on the finished glasses in 3D: look inside, pull them apart, follow the light, change the colour, add a lens tint (they start clear), and see whether everything fits. Make also writes a STEP model of the whole glasses with their frame and the pin header for the ESP32-S3.
 
 ## Lens design with PolarTrace (optional)
 

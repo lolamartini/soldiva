@@ -49,7 +49,7 @@
  },
  {
   "name": "new_project",
-  "description": "Start a project from an example: drone, headset (VR), ar (see-through glasses with a PolarTrace projector lens) levitator (beads floating on sound) or board (empty).",
+  "description": "Start a project from an example: drone, levitator (beads floating on sound), ar (see-through glasses with a PolarTrace projector lens), headset (VR) or board (empty).",
   "inputSchema": {
    "type": "object",
    "properties": {
