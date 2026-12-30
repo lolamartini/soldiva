@@ -23,11 +23,13 @@ export function setCopper(bid, r) { clearTimeout(timers[bid]); S.fills[bid] = r.
 /* ---------- Saving ---------- */
 const api = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `The server answered ${r.status}.`); return r; };
 export async function detect() { try { S.server = (await (await fetch('/api/ping')).json()).app === 'fiducial'; } catch { S.server = false; } return S.server; }
-let st = 0, chain = Promise.resolve(); const write = (name, body) => chain = chain.then(async () => { try { if (S.server) await api('/api/project?name=' + encodeURIComponent(name), { method: 'POST', body }); else localStorage.setItem('fiducial:' + name, body); localStorage.setItem('fiducial.last', name); if (S.project.name === name && !st) S.saved = true; emit('saved'); } catch (e) { emit('error', `Your changes are not saved. ${e.message}`); } });
+let st = 0, chain = Promise.resolve(); const write = (name, body) => chain = chain.then(async () => { try { if (S.server) await api('/api/project?name=' + encodeURIComponent(name), { method: 'POST', body }); else localStorage.setItem('fiducial:' + name, body); localStorage.setItem('fiducial.last', name); if (S.project.name === name && !st) S.saved = true; emit('saved'); } catch (e) { emit('error', e.name === 'QuotaExceededError' ? 'Your changes are not saved: this browser has no room left. Open Projects and delete some, or save this one as a file.' : `Your changes are not saved. ${e.message}`); } });
 /** Saves a moment after the last change. With now, it copies the project at once, so opening another one straight after loses nothing. */
 export function save(now) { clearTimeout(st); st = 0; if (now) return write(S.project.name, JSON.stringify(S.project)); st = setTimeout(() => { st = 0; write(S.project.name, JSON.stringify(S.project)); }, 700); }
 export async function listProjects() { if (S.server) return (await (await api('/api/projects')).json()).sort((x, y) => y.modified - x.modified); return Object.keys(localStorage).filter(k => k.startsWith('fiducial:')).map(k => ({ name: k.slice(9), modified: 0 })); }
 export async function loadProject(name, version) { if (S.server) return (await api(`/api/project?name=${encodeURIComponent(name)}${version ? '&version=' + encodeURIComponent(version) : ''}`)).json(); return JSON.parse(localStorage.getItem('fiducial:' + name)); }
+/** Without the server, projects live in this browser. */
+export const dropLocal = name => localStorage.removeItem('fiducial:' + name);
 export const versions = async name => S.server ? (await api('/api/versions?name=' + encodeURIComponent(name))).json() : [];
 /** Renames a project with its earlier versions, or puts it away when there is no new name. */
 export async function moveProject(name, to) { const r = await api(`/api/move?name=${encodeURIComponent(name)}${to ? `&to=${encodeURIComponent(to)}` : ''}`, { method: 'POST', body: '{}' }); return r.json(); }
